@@ -1,0 +1,43 @@
+classDiagram
+    class NotDefteri {
+        -Liste~Ogrenci~ ogrenciler_
+        -Liste~Karne~ karneler_
+        -vector~shared_ptr~const DersTanimi~~ dersler_
+        +ogrenciEkle() / dersEkle() / derseKaydet()
+        +karne(no) / dersRaporu(kod) / ornekVeriEkle()
+    }
+    class Ogrenci {
+        -no_, ad_, soyad_
+        +gecerliMi() bool
+        +operator== / <=> / <<
+    }
+    class Karne {
+        -const Ogrenci* ogrenci_
+        +gano() double
+        +yazdir()
+    }
+    class DersKaydi {
+        +operator+=(unique_ptr~Degerlendirme~)
+        +ortalama() double
+    }
+    class DersTanimi {
+        +kod, ad, kredi
+    }
+    class Degerlendirme {
+        <<abstract>>
+        +puan()* double
+        +tur()* string
+    }
+    class Liste~T~ {
+        +ekleSona(T)
+        +begin() / end()
+    }
+    Degerlendirme <|-- Sinav
+    Degerlendirme <|-- Odev
+    Degerlendirme <|-- Proje
+    NotDefteri *-- Liste~T~
+    NotDefteri o-- DersTanimi : shared_ptr
+    Karne *-- DersKaydi : unique_ptr
+    Karne --> Ogrenci : gözlemci
+    DersKaydi o-- DersTanimi : shared_ptr
+    DersKaydi *-- Degerlendirme : unique_ptr
